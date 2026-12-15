@@ -1,0 +1,13 @@
+spring:
+  application: {name: banking-payments-api}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/banking}
+    username: ${DB_USERNAME:banking}
+    password: ${DB_PASSWORD:banking}
+  jpa: {hibernate: {ddl-auto: validate}, open-in-view: false}
+  flyway: {enabled: true}
+server: {port: ${PORT:8080}}
+management: {endpoints: {web: {exposure: {include: health,info}}}}
+banking:
+  api-key: ${BANKING_API_KEY:demo-api-key}
+springdoc: {swagger-ui: {path: /swagger-ui.html}}
